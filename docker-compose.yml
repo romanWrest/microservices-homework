@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  credit-service:
+    build:
+      context: ./credit-processing
+      dockerfile: Dockerfile
+    ports:
+      - "8083:8083"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      - credit-db
+
+  account-service:
+    build:
+      context: ./account-processing
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8081"
+    depends_on:
+      - account-db
+
+  client-service:
+    build:
+      context: ./client-processing
+      dockerfile: Dockerfile
+    ports:
+      - "8082:8082"
+    depends_on:
+      - client-db
+
+  credit-db:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: ${CREDIT_DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+  account-db:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: ${ACCOUNT_DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+  client-db:
+    image: postgres:13
+    environment:
+      POSTGRES_DB: ${CLIENT_DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
