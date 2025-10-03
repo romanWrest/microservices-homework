@@ -8,6 +8,7 @@ CREATE TABLE product_registry (
     product_id BIGINT NOT NULL,
     interest_rate DECIMAL(5,2),
     open_date TIMESTAMP
+    month_count BIGINT
 );
 
 CREATE TABLE payment_registry (
