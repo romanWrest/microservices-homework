@@ -6,6 +6,14 @@ server:
 spring:
   application:
     name: client-processing
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    admin:
+       properties:
+         auto.create.topics.enable: true
 
   datasource:
     url: jdbc:postgresql://client-db:5432/client-db

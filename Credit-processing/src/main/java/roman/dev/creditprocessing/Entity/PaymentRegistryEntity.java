@@ -4,6 +4,8 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.RequiredArgsConstructor;
 import jakarta.persistence.*;
+
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Getter
@@ -25,13 +27,13 @@ public class PaymentRegistryEntity {
     private LocalDateTime paymentDate;
 
     @Column(name = "amount", precision = 15, scale = 2)
-    private Double amount;
+    private BigDecimal amount;
 
     @Column(name = "interest_rate_amount", precision = 15, scale = 2)
-    private Double interestRateAmount;
+    private BigDecimal interestRateAmount;
 
     @Column(name = "debt_amount", precision = 15, scale = 2)
-    private Double debtAmount;
+    private BigDecimal debtAmount;
 
     @Column(name = "expired")
     private Boolean expired;
