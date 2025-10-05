@@ -22,13 +22,13 @@ public class ClientProductEntity {
     @Column(name = "client_id", nullable = false)
     private Long clientId;
 
-    @Column(name = "product_id", nullable = false)
-    private Long productId;
+    @Column(name = "product_id")// дважды сохраняю в БД, он у меня равен id который на строке 20
+    private Long productId;    // но по возможности хотел бы узнать как стоит поступить
 
     @Column(name = "open_date", nullable = false)
     private java.time.LocalDateTime openDate;
 
-    @Column(name = "close_date")
+    @Column(name = "close_date", nullable = false)
     private java.time.LocalDateTime closeDate;
 
     @Enumerated(EnumType.STRING)

@@ -28,6 +28,6 @@ public class ProductEntity {
     @Column(name = "create_date", nullable = false)
     private java.time.LocalDateTime createDate;
 
-    @Column(name = "product_id", nullable = false, unique = true)
+    @Column(name = "product_id", unique = true)
     private String productId;
 }

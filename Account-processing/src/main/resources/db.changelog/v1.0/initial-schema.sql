@@ -27,6 +27,7 @@ CREATE TABLE payments (
     amount DECIMAL(19,4),
     is_credit BOOLEAN,
     payed_at TIMESTAMP,
+    expired BOOLEAN,
     type VARCHAR(50)
 );
 
