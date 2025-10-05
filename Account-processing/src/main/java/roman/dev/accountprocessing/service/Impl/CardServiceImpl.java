@@ -24,9 +24,6 @@ public class CardServiceImpl implements CardService {
     private final CardMapper cardMapper;
 
     @Override
-    // сообщим только тут в логах, если вдруг карта не создастя по ЛЮБЫМ причинам
-    // мельком видел про DLQ, так что копал бы в эту сторону, если бы нужно было сообщить продюсеру об ошибке
-    //еще раз пересмотрю лекции по kafka, так как до этого я с ней глубоко не работал
     public void processCardCreation(CardCreateDTO message) {
         Long accountId = message.getAccountId();
         log.info("Processing card creation message for accountId: {}", accountId);

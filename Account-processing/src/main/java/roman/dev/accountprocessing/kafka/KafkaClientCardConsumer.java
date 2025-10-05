@@ -13,6 +13,7 @@ import roman.dev.accountprocessing.service.Impl.CardServiceImpl;
 public class KafkaClientCardConsumer {
     //Можно вообще это все(3 шт) превратить в один консьюмер, но пока оставлю как есть
 
+    //upd: так и сделаю
     private final CardServiceImpl cardService;
 
     @KafkaListener(topics = "client_cards", groupId = "${spring.kafka.consumer.card-group-id}")

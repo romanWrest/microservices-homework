@@ -1,18 +1,19 @@
 package roman.dev.accountprocessing.DTO.transaction;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.*;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import lombok.Getter;
 import lombok.Setter;
-import roman.dev.accountprocessing.Entity.enums.TransactionStatus;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 @Getter
 @Setter
 @Schema(description = "DTO для создания транзакции")
-public class TransactionCreateDTO {
+public class TransactionMessageDTO {
 
     @NotNull(message = "ID счета не может быть пустым")
     @Positive(message = "ID счета должен быть положительным числом")
@@ -40,17 +41,8 @@ public class TransactionCreateDTO {
             requiredMode = Schema.RequiredMode.REQUIRED)
     private BigDecimal amount;
 
-    @NotNull(message = "Статус транзакции не может быть пустым")
-    @Schema(description = "Статус транзакции",
-            example = "PROCESSING",
-            allowableValues = {"ALLOWED", "PROCESSING", "COMPLETE", "BLOCKED", "CANCELLED"},
-            requiredMode = Schema.RequiredMode.REQUIRED)
-    private TransactionStatus status;
-
-    @NotNull(message = "Временная метка не может быть пустой")
-    @PastOrPresent(message = "Временная метка не может быть будущей")
-    @Schema(description = "Временная метка транзакции",
-            example = "2024-01-15T10:30:00",
-            requiredMode = Schema.RequiredMode.REQUIRED)
-    private LocalDateTime timestamp;
+    @Schema(description = "Признак кредитной транзакции",
+            example = "true",
+            requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+    private Boolean isCredit;
 }

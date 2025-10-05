@@ -11,7 +11,8 @@ import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.support.serializer.JsonDeserializer;
 import roman.dev.accountprocessing.DTO.ClientProduct.ClientProductMessage;
 import roman.dev.accountprocessing.DTO.card.CardCreateDTO;
-import roman.dev.accountprocessing.DTO.transaction.TransactionCreateDTO;
+import roman.dev.accountprocessing.DTO.payment.PaymentMessageDTO;
+import roman.dev.accountprocessing.DTO.transaction.TransactionMessageDTO;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -30,6 +31,9 @@ public class KafkaConsumerConfig {
 
     @Value("${spring.kafka.consumer.transaction-group-id}")
     private String transactionGroupId;
+
+    @Value("${spring.kafka.consumer.payment-group-id}")
+    private String paymentGroupId;
 
     @Bean
     public ConsumerFactory<String, ClientProductMessage> productConsumerFactory() {
@@ -58,9 +62,22 @@ public class KafkaConsumerConfig {
         configProps.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, 500);
         return new DefaultKafkaConsumerFactory<>(configProps);
     }
+    @Bean
+    public ConsumerFactory<String, PaymentMessageDTO> paymentConsumerFactory() {
+        Map<String, Object> configProps = new HashMap<>();
+        configProps.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapAddress);
+        configProps.put(ConsumerConfig.GROUP_ID_CONFIG, paymentGroupId);
+        configProps.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
+        configProps.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, JsonDeserializer.class);
+        configProps.put(JsonDeserializer.TRUSTED_PACKAGES, "roman.dev.accountprocessing.DTO.*");
+        configProps.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
+        configProps.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, true);
+        configProps.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, 500);
+        return new DefaultKafkaConsumerFactory<>(configProps);
+    }
 
     @Bean
-    public ConsumerFactory<String, TransactionCreateDTO> transactionConsumerFactory() {
+    public ConsumerFactory<String, TransactionMessageDTO> transactionConsumerFactory() {
         Map<String, Object> configProps = new HashMap<>();
         configProps.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapAddress);
         configProps.put(ConsumerConfig.GROUP_ID_CONFIG, transactionGroupId);
@@ -78,6 +95,7 @@ public class KafkaConsumerConfig {
         ConcurrentKafkaListenerContainerFactory<String, ClientProductMessage> factory =
                 new ConcurrentKafkaListenerContainerFactory<>();
         factory.setConsumerFactory(productConsumerFactory());
+        factory.setConcurrency(3); // а еще можно ускорить процесс, но это если партиций не меньше трех, чтобы не простаивали потоки
         return factory;
     }
 
@@ -86,14 +104,25 @@ public class KafkaConsumerConfig {
         ConcurrentKafkaListenerContainerFactory<String, CardCreateDTO> factory =
                 new ConcurrentKafkaListenerContainerFactory<>();
         factory.setConsumerFactory(cardConsumerFactory());
+        factory.setConcurrency(3); // а еще можно ускорить процесс, но это если партиций не меньше трех, чтобы не простаивали потоки
         return factory;
     }
 
     @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, TransactionCreateDTO> transactionKafkaListenerContainerFactory() {
-        ConcurrentKafkaListenerContainerFactory<String, TransactionCreateDTO> factory =
+    public ConcurrentKafkaListenerContainerFactory<String, TransactionMessageDTO> transactionKafkaListenerContainerFactory() {
+        ConcurrentKafkaListenerContainerFactory<String, TransactionMessageDTO> factory =
                 new ConcurrentKafkaListenerContainerFactory<>();
         factory.setConsumerFactory(transactionConsumerFactory());
+        factory.setConcurrency(3); // а еще можно ускорить процесс, но это если партиций не меньше трех, чтобы не простаивали потоки
+        return factory;
+    }
+
+    @Bean
+    public ConcurrentKafkaListenerContainerFactory<String, PaymentMessageDTO> paymentKafkaListenerContainerFactory() {
+        ConcurrentKafkaListenerContainerFactory<String, PaymentMessageDTO> factory =
+                new ConcurrentKafkaListenerContainerFactory<>();
+        factory.setConsumerFactory(paymentConsumerFactory());
+        factory.setConcurrency(3); // а еще можно ускорить процесс, но это если партиций не меньше трех, чтобы не простаивали потоки
         return factory;
     }
 }

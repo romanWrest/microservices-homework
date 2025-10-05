@@ -20,6 +20,7 @@ CREATE TABLE payment_registry (
     debt_amount DECIMAL(15,2),
     expired BOOLEAN,
     payment_expiration_date TIMESTAMP,
+    month_count BIGINT,
     CONSTRAINT fk_payment_registry_product_registry
         FOREIGN KEY (product_registry_id)
         REFERENCES product_registry(id)

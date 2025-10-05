@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 @Schema(description = "DTO для создания платежа")
-public class PaymentCreateDTO {
+public class PaymentMessageDTO {
 
     @NotNull(message = "ID счета не может быть пустым")
     @Schema(description = "ID счета",
