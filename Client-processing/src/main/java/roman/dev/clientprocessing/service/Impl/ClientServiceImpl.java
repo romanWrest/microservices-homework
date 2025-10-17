@@ -2,6 +2,7 @@ package roman.dev.clientprocessing.service.Impl;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import roman.dev.clientprocessing.DTO.ClientInfo.ClientInfoDTO;
@@ -9,6 +10,7 @@ import roman.dev.clientprocessing.DTO.UserClient.UserClientCreationRequest;
 import roman.dev.clientprocessing.DTO.UserClient.UserClientCreationResponse;
 import roman.dev.clientprocessing.Entity.ClientEntity;
 import roman.dev.clientprocessing.Entity.UserEntity;
+import roman.dev.clientprocessing.Entity.enums.UserRole;
 import roman.dev.clientprocessing.component.BlacklistChecker;
 import roman.dev.clientprocessing.exception.BlacklistException;
 import roman.dev.clientprocessing.exception.DuplicateResourceException;
@@ -31,6 +33,7 @@ public class ClientServiceImpl implements ClientService {
     private final UserClientMapper userClientMapper;
     private final ClientRepository clientRepository;
     private final BlacklistChecker blacklistChecker;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -57,6 +60,8 @@ public class ClientServiceImpl implements ClientService {
         // пусть регион по дефолтку 61, а подразделение банка 18, лень добавлять в DTO
         clientEntity.setClientId(clientIdGeneratorService.generateClientId("61", "18"));
         clientEntity.setUserId(userEntity.getId());
+        clientEntity.setRole(UserRole.CURRENT_CLIENT);
+        clientEntity.setPassword(passwordEncoder.encode(request.getPassword()));
         clientEntity = clientRepository.save(clientEntity);
 
         return userClientMapper.toUserClientCreationResponse(userEntity, clientEntity);
@@ -98,5 +103,33 @@ public class ClientServiceImpl implements ClientService {
         clientInfoDTO.setLastName(client.getLastName());
 
         return clientInfoDTO;
+    }
+
+
+    /**
+     * Блокирует клиента, изменяя его роль на BLOCKED_CLIENT
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public void blockClient(Long clientId) {
+        ClientEntity client = clientRepository.findById(clientId)
+                .orElseThrow(() -> new ResourceNotFoundException("Client with ID " + clientId + " not found"));
+
+        client.setRole(UserRole.BLOCKED_CLIENT);
+        clientRepository.save(client);
+        log.info("Client {} has been blocked", clientId);
+    }
+
+
+    /**
+     * Разблокирует клиента, изменяя его роль на CURRENT_CLIENT
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public void unblockClient(Long clientId) {
+        ClientEntity client = clientRepository.findById(clientId)
+                .orElseThrow(() -> new ResourceNotFoundException("Client with ID " + clientId + " not found"));
+
+        client.setRole(UserRole.CURRENT_CLIENT);
+        clientRepository.save(client);
+        log.info("Client {} has been unblocked", clientId);
     }
 }

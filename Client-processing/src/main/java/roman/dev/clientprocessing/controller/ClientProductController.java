@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import roman.dev.clientprocessing.DTO.ClientProduct.ClientProductRequestDTO;
@@ -23,10 +24,12 @@ public class ClientProductController {
     private final ClientProductService clientProductService;
 
     @PostMapping
+    @PreAuthorize("hasRole('ROLE_MASTER')")
     @Operation(summary = "Создать новый клиентский продукт", description = "Создает новый клиентский продукт в системе")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Клиентский продукт успешно создан"),
             @ApiResponse(responseCode = "400", description = "Неверные данные запроса"),
+            @ApiResponse(responseCode = "403", description = "Доступ запрещен"),
             @ApiResponse(responseCode = "500", description = "Внутренняя ошибка сервера")
     })
     public ResponseEntity<ClientProductResponseDTO> createClientProduct(@Valid @RequestBody ClientProductRequestDTO request) {
@@ -74,11 +77,13 @@ public class ClientProductController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_MASTER', 'ROLE_GRAND_EMPLOYEE')")
     @Operation(summary = "Обновить клиентский продукт", description = "Обновляет существующий клиентский продукт по его ID")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Клиентский продукт успешно обновлен"),
             @ApiResponse(responseCode = "404", description = "Клиентский продукт не найден"),
             @ApiResponse(responseCode = "400", description = "Неверные данные запроса"),
+            @ApiResponse(responseCode = "403", description = "Доступ запрещен"),
             @ApiResponse(responseCode = "500", description = "Внутренняя ошибка сервера")
     })
     public ResponseEntity<ClientProductResponseDTO> updateClientProduct(@PathVariable Long id, @Valid @RequestBody ClientProductRequestDTO request) {
@@ -87,10 +92,12 @@ public class ClientProductController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ROLE_MASTER', 'ROLE_GRAND_EMPLOYEE')")
     @Operation(summary = "Удалить клиентский продукт", description = "Удаляет клиентский продукт по его ID")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Клиентский продукт успешно удален"),
             @ApiResponse(responseCode = "404", description = "Клиентский продукт не найден"),
+            @ApiResponse(responseCode = "403", description = "Доступ запрещен"),
             @ApiResponse(responseCode = "500", description = "Внутренняя ошибка сервера")
     })
     public ResponseEntity<Void> deleteClientProduct(@PathVariable Long id) {

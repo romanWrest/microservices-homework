@@ -52,3 +52,11 @@ CREATE TABLE error_logs (
     stack_trace TEXT,
     input_params TEXT
 );
+
+--changeset roman.dev:2 runOnChange:false
+ALTER TABLE clients
+    ADD COLUMN role VARCHAR(50) NOT NULL DEFAULT 'CURRENT_CLIENT',
+    ADD COLUMN password VARCHAR(255) NOT NULL DEFAULT 'default_password';
+
+ALTER TABLE users
+    ADD COLUMN role VARCHAR(50) NOT NULL DEFAULT 'CURRENT_CLIENT';
