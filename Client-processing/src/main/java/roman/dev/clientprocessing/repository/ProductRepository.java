@@ -6,4 +6,5 @@ import roman.dev.clientprocessing.Entity.ProductEntity;
 
 @Repository
 public interface ProductRepository extends JpaRepository<ProductEntity, Long> {
+    boolean existsByProductIdAndIdNot(String productId, Long id);
 }

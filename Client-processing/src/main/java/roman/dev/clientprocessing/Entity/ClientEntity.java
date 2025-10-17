@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import roman.dev.clientprocessing.Entity.enums.DocumentType;
+import roman.dev.clientprocessing.Entity.enums.UserRole;
 
 @Entity
 @Table(name = "clients")
@@ -47,4 +48,11 @@ public class ClientEntity {
 
     @Column(name = "document_suffix")
     private String documentSuffix;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role", nullable = false)
+    private UserRole role;
+
+    @Column(name = "password", nullable = false)
+    private String password;
 }

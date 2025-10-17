@@ -44,9 +44,17 @@ services:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
 
+
   client-db:
     image: postgres:13
     environment:
       POSTGRES_DB: ${CLIENT_DB_NAME}
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    networks:
+      - microservices-network
+networks:
+  microservices-network:
+    driver: bridge
