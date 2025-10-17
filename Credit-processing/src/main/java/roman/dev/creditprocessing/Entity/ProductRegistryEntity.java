@@ -33,4 +33,7 @@ public class ProductRegistryEntity {
 
     @Column(name = "open_date")
     private LocalDateTime openDate;
+
+    @Column(name = "month_count")
+    private int MonthCount;
 }
