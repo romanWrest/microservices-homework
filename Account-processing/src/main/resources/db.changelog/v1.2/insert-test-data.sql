@@ -25,17 +25,17 @@ INSERT INTO cards (account_id, card_id, payment_system, status) VALUES
 (4, 'CARD_009', 'VISA', 'ACTIVE'),
 (6, 'CARD_010', 'MASTERCARD', 'ACTIVE');
 
-INSERT INTO payments (account_id, payment_date, amount, is_credit, payed_at, type) VALUES
-(1, '2024-01-15 10:00:00', 1000.0000, false, '2024-01-15 10:05:00', 'TRANSFER'),
-(1, '2024-01-16 14:30:00', 500.5000, true, '2024-01-16 14:35:00', 'DEPOSIT'),
-(2, '2024-01-17 09:15:00', 2500.7500, false, '2024-01-17 09:20:00', 'WITHDRAWAL'),
-(3, '2024-01-18 16:45:00', 100.0000, true, '2024-01-18 16:50:00', 'TRANSFER'),
-(4, '2024-01-19 11:30:00', 3000.2500, false, '2024-01-19 11:35:00', 'DEPOSIT'),
-(5, '2024-01-20 13:20:00', 750.5000, true, '2024-01-20 13:25:00', 'WITHDRAWAL'),
-(6, '2024-01-21 15:10:00', 2000.0000, false, '2024-01-21 15:15:00', 'TRANSFER'),
-(7, '2024-01-22 08:45:00', 150.7500, true, '2024-01-22 08:50:00', 'DEPOSIT'),
-(8, '2024-01-23 12:30:00', 4000.5000, false, '2024-01-23 12:35:00', 'WITHDRAWAL'),
-(1, '2024-01-24 17:00:00', 1200.2500, true, '2024-01-24 17:05:00', 'TRANSFER');
+INSERT INTO payments (account_id, payment_date, amount, is_credit, payed_at, expired, type) VALUES
+(1, '2024-01-15 10:00:00', 1000.0000, false, '2024-01-15 10:05:00', false, 'TRANSFER'),
+(1, '2024-01-16 14:30:00', 500.5000, true, '2024-01-16 14:35:00', false, 'DEPOSIT'),
+(2, '2024-01-17 09:15:00', 2500.7500, false, '2024-01-17 09:20:00', false, 'WITHDRAWAL'),
+(3, '2024-01-18 16:45:00', 100.0000, true, '2024-01-18 16:50:00', true, 'TRANSFER'),
+(4, '2024-01-19 11:30:00', 3000.2500, false, '2024-01-19 11:35:00', true, 'DEPOSIT'),
+(5, '2024-01-20 13:20:00', 750.5000, true, '2024-01-20 13:25:00', true, 'WITHDRAWAL'),
+(6, '2024-01-21 15:10:00', 2000.0000, false, '2024-01-21 15:15:00', false, 'TRANSFER'),
+(7, '2024-01-22 08:45:00', 150.7500, true, '2024-01-22 08:50:00', false, 'DEPOSIT'),
+(8, '2024-01-23 12:30:00', 4000.5000, false, '2024-01-23 12:35:00', true, 'WITHDRAWAL'),
+(1, '2024-01-24 17:00:00', 1200.2500, true, '2024-01-24 17:05:00', false, 'TRANSFER');
 
 INSERT INTO transactions (account_id, card_id, type, amount, status, timestamp) VALUES
 (1, 1, 'PURCHASE', 150.5000, 'COMPLETED', '2024-01-15 10:30:00'),

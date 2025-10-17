@@ -53,9 +53,29 @@ management:
   endpoints:
     web:
       exposure:
-        include: health, info, metrics
+        include: health, info, metrics, prometheus
   endpoint:
     health:
       show-details: always
       probes:
         enabled: true
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: ${spring.application.name}
+
+# Конфигурация аспектов
+aspect:
+  metric:
+    execution-time-limit-ms: 1000  # Лимит времени выполнения метода в миллисекундах
+  cache:
+    ttl-seconds: 300  # Время жизни записи в кэше в секундах (5 минут)
+
+# Конфигурация JWT
+jwt:
+  secret: ${JWT_SECRET:your-secret-key-for-jwt-must-be-at-least-256-bits-long-for-HS256-algorithm}
+  expiration: 86400000  # 24 часа в миллисекундах
