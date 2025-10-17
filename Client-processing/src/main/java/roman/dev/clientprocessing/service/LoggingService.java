@@ -9,16 +9,16 @@ import org.springframework.kafka.support.KafkaHeaders;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.stereotype.Service;
-import roman.dev.clientprocessing.DTO.Logging.ServiceLogMessage;
 import roman.dev.clientprocessing.Entity.ErrorLogEntity;
 import roman.dev.clientprocessing.repository.ErrorLogRepository;
+import roman.dev.starter.log.dto.ServiceLogMessage;
 
 import java.time.LocalDateTime;
 
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class LoggingService {
+public class LoggingService implements roman.dev.starter.log.service.LoggingService {
 
     private final KafkaTemplate<String, Object> kafkaTemplate;
     private final ErrorLogRepository errorLogRepository;
