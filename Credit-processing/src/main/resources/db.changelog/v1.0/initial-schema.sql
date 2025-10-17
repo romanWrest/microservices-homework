@@ -8,6 +8,7 @@ CREATE TABLE product_registry (
     product_id BIGINT NOT NULL,
     interest_rate DECIMAL(5,2),
     open_date TIMESTAMP
+    month_count BIGINT
 );
 
 CREATE TABLE payment_registry (
@@ -19,9 +20,21 @@ CREATE TABLE payment_registry (
     debt_amount DECIMAL(15,2),
     expired BOOLEAN,
     payment_expiration_date TIMESTAMP,
+    month_count BIGINT,
     CONSTRAINT fk_payment_registry_product_registry
         FOREIGN KEY (product_registry_id)
         REFERENCES product_registry(id)
         ON DELETE CASCADE
         ON UPDATE CASCADE
+);
+
+CREATE TABLE error_logs (
+    id BIGSERIAL PRIMARY KEY,
+    time_stamp TIMESTAMP,
+    service_name VARCHAR(255),
+    log_type VARCHAR(255),
+    method_signature VARCHAR(255),
+    exceptions_message TEXT,
+    stack_trace TEXT,
+    input_params TEXT
 );

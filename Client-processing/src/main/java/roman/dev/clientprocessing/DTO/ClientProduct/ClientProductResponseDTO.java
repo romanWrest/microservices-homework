@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 
 @Getter
 @Setter
-@Schema(description = "DTO для ответа с данными связи клиента с продуктом")
+@Schema(description = "DTO для ответа с данными связи клиента с продуктом и одля отправки в топики client_products/client_credit_products")
 public class ClientProductResponseDTO {
 
     @Schema(description = "ID связи в базе данных", example = "1")

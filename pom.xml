@@ -32,7 +32,6 @@
     </modules>
 
     <dependencies>
-        <!-- Общие зависимости для всех модулей -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
