@@ -11,7 +11,7 @@
 
     <groupId>roman.dev</groupId>
     <artifactId>microservices-homework</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>1.0.0</version>
     <packaging>pom</packaging>
     <name>microservices-homework</name>
     <description>microservices-homework</description>
@@ -23,16 +23,17 @@
         <validation-api.version>3.0.2</validation-api.version>
         <swagger.version>2.2.37</swagger.version>
         <liquibase.version>4.29.2</liquibase.version>
+        <jjwt.version>0.12.3</jjwt.version>
     </properties>
 
     <modules>
+        <module>spring-boot-starter-log</module>
         <module>Account-processing</module>
         <module>Client-processing</module>
         <module>Credit-processing</module>
     </modules>
 
     <dependencies>
-        <!-- Общие зависимости для всех модулей -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -92,6 +93,41 @@
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <version>42.7.7</version>
+        </dependency>
+
+        <!-- Spring Security -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+
+        <!-- JWT dependencies -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>${jjwt.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>${jjwt.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Prometheus Micrometer dependencies -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-prometheus</artifactId>
         </dependency>
     </dependencies>
 

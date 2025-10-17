@@ -36,6 +36,9 @@ public class PaymentEntity {
     @Column(name = "payed_at")
     private LocalDateTime payedAt;
 
+    @Column(name =  "expired")
+    private Boolean expired;
+
     @Column(name = "type")
     private PaymentType type;
 }

@@ -13,4 +13,6 @@ public interface ClientRepository extends JpaRepository<ClientEntity, Long> {
 
     @Query("SELECT MAX(c.clientId) FROM ClientEntity c WHERE c.clientId LIKE :pattern")
     Optional<String> findMaxClientIdByPattern(@Param("pattern") String pattern);
+
+    Optional<ClientEntity> findByClientId(String clientId);
 }
