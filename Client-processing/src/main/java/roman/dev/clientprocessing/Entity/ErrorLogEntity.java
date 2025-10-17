@@ -1,4 +1,4 @@
-package roman.dev.accountprocessing.Entity;
+package roman.dev.clientprocessing.Entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -25,8 +25,8 @@ public class ErrorLogEntity {
     private String serviceName;
 
     @Column(name = "log_type")
-    private String log_type; //Оставлю string, чтобы избежать
-                            //дальнейшие возможные несостыковки
+    private String log_type;
+
     @Column(name = "method_signature")
     private String methodSignature;
 

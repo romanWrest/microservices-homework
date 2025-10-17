@@ -35,6 +35,9 @@ public class KafkaConsumerConfig {
     @Value("${spring.kafka.consumer.payment-group-id}")
     private String paymentGroupId;
 
+//    @Value("${spring.kafka.consumer.payment-group-id}")
+//    private String paymentGroupId;
+
     @Bean
     public ConsumerFactory<String, ClientProductMessage> productConsumerFactory() {
         Map<String, Object> configProps = new HashMap<>();

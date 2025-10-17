@@ -14,6 +14,7 @@ spring:
       card-group-id: card-group
       transaction-group-id: transaction-group
       payment-group-id: payment-group
+      service-logs-group-id: service_logs
 
   datasource:
     url: jdbc:postgresql://account-db:5432/account-db

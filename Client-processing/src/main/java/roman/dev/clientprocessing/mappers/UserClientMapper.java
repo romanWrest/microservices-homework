@@ -20,8 +20,6 @@ public interface UserClientMapper {
     @Mapping(target = "id", ignore = true)
     UserEntity toUserEntity(UserClientCreationRequest request);
 
-    @Mappings({
-            @Mapping(target = "id", ignore = true)
-    })
+
     UserClientCreationResponse toUserClientCreationResponse(UserEntity user, ClientEntity client);
 }
